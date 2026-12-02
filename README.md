@@ -1,5 +1,7 @@
 # FLSUN_Macros
 
+> **Easiest install: use [FLSUN_Updater](https://github.com/DIEHARDave/FLSUN_Updater).** Install FLSUN_Updater once, then turn on `flsun_macros` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
+
 > **Parts:** the printers, boards, readers and other gear that go with this project are listed at [projects.die-hard.net/gear](https://projects.die-hard.net/gear) (Amazon affiliate links).
 
 Klipper macros for the **FLSun T1 Pro** that its stock firmware is missing, installed as a plugin and kept up to date through Mainsail's and Fluidd's update manager. They work with FLSun's Klipper and with upstream Klipper ([FLSUN_klipper](https://github.com/DIEHARDave/FLSUN_klipper)).
