@@ -61,4 +61,4 @@ msg "Restarting Moonraker and Klipper"
 sudo systemctl restart moonraker
 sudo systemctl restart klipper
 
-msg "Done. See https://github.com/DIEHARDave/FLSUN_Macros for the slicer lines."
+msg "Done. See https://github.com/DIEHARDave/deltakit-macros for the slicer lines."

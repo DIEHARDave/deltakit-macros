@@ -5,13 +5,15 @@
   </picture>
 </p>
 
-# FLSUN_Macros
+# DeltaKit Macros (deltakit-macros)
 
-> **Easiest install: use [FLSUN_Updater](https://github.com/DIEHARDave/FLSUN_Updater).** Install FLSUN_Updater once, then turn on `flsun_macros` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
+*Formerly FLSUN_Macros. Part of DeltaKit, the plugin family for the FLSun T1 and T1 Pro. Folder, plugin and macro names on the printer are unchanged.*
+
+> **Easiest install: use [FLSUN_Updater](https://github.com/DIEHARDave/deltakit-updater).** Install FLSUN_Updater once, then turn on `flsun_macros` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
 
 > **Parts:** the printers, boards, readers and other gear that go with this project are listed at [projects.die-hard.net/gear](https://projects.die-hard.net/gear) (Amazon affiliate links).
 
-Klipper macros for the **FLSun T1 Pro** that its stock firmware is missing, installed as a plugin and kept up to date through Mainsail's and Fluidd's update manager. They work with FLSun's Klipper and with upstream Klipper ([FLSUN_klipper](https://github.com/DIEHARDave/FLSUN_klipper)).
+Klipper macros for the **FLSun T1 Pro** that its stock firmware is missing, installed as a plugin and kept up to date through Mainsail's and Fluidd's update manager. They work with FLSun's Klipper and with upstream Klipper ([FLSUN_klipper](https://github.com/DIEHARDave/deltakit-klipper)).
 
 | Macro file | What it adds |
 | :--- | :--- |
@@ -96,7 +98,7 @@ A bed shifts as it heats, so a mesh made at 60 °C doesn't fit a 100 °C bed. `P
 
 ### Adaptive mesh
 
-Instead of the saved mesh, `PRINT_START` can probe a fresh mesh just around what you're printing: a small print in the middle takes 5 probes instead of the full bed's 29, and the mesh is measured on the bed as it is today. It needs upstream Klipper ([FLSUN_klipper](https://github.com/DIEHARDave/FLSUN_klipper)) and **Exclude objects** turned on in Orca (Process, Others), which tells the printer where the objects are. Without either, the saved mesh is used as before.
+Instead of the saved mesh, `PRINT_START` can probe a fresh mesh just around what you're printing: a small print in the middle takes 5 probes instead of the full bed's 29, and the mesh is measured on the bed as it is today. It needs upstream Klipper ([FLSUN_klipper](https://github.com/DIEHARDave/deltakit-klipper)) and **Exclude objects** turned on in Orca (Process, Others), which tells the printer where the objects are. Without either, the saved mesh is used as before.
 
 | Command | What it does |
 | :--- | :--- |
@@ -119,7 +121,7 @@ The adaptive mesh isn't saved, so your per-temperature meshes stay as they are. 
 
 ## Install
 
-If you use [FLSUN_Updater](https://github.com/DIEHARDave/FLSUN_Updater), set `flsun_macros: yes` in `flsun_plugins.cfg`, or run `ENABLE_PLUGIN NAME=flsun_macros` in the console.
+If you use [FLSUN_Updater](https://github.com/DIEHARDave/deltakit-updater), set `flsun_macros: yes` in `flsun_plugins.cfg`, or run `ENABLE_PLUGIN NAME=flsun_macros` in the console.
 
 To install by hand, SSH into the printer as `pi` (the default password is `1`).
 
@@ -127,7 +129,7 @@ To install by hand, SSH into the printer as `pi` (the default password is `1`).
 
    ```sh
    sudo ntpdate -u -b time.google.com
-   curl -fsSL --cacert /etc/ssl/certs/ca-certificates.crt https://raw.githubusercontent.com/DIEHARDave/FLSUN_Macros/main/prepare.sh | bash
+   curl -fsSL --cacert /etc/ssl/certs/ca-certificates.crt https://raw.githubusercontent.com/DIEHARDave/deltakit-macros/main/prepare.sh | bash
    ```
 
    Don't use `timedatectl set-ntp true`: on this image it stops the time service rather than starting it.
@@ -136,7 +138,7 @@ To install by hand, SSH into the printer as `pi` (the default password is `1`).
 
    ```sh
    cd ~
-   git clone https://github.com/DIEHARDave/FLSUN_Macros.git
+   git clone https://github.com/DIEHARDave/deltakit-macros.git FLSUN_Macros
    ~/FLSUN_Macros/install.sh
    ```
 
