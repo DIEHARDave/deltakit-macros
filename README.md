@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/deltakit-macros-logo-dark.png">
+    <img src="docs/logo/deltakit-macros-logo.png" alt="DeltaKit Macros logo: a delta printer with a macros badge" width="520">
+  </picture>
+</p>
+
 # FLSUN_Macros
 
 > **Easiest install: use [FLSUN_Updater](https://github.com/DIEHARDave/FLSUN_Updater).** Install FLSUN_Updater once, then turn on `flsun_macros` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
