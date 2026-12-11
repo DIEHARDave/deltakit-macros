@@ -96,6 +96,8 @@ The soak times and Z offsets are defaults. To change one, use `SET_START_PRINT_V
 
 A bed shifts as it heats, so a mesh made at 60 °C doesn't fit a 100 °C bed. `PRINT_START` loads a mesh named after the bed temperature, such as `60.0c`, and probes one (after a 1-minute soak) if it doesn't exist yet. A mesh made that way lasts until Klipper restarts; run `SAVE_CONFIG` after the print to keep it. `MESH_TEMP_SWEEP` makes them all at once, from 55 to 110 °C in 5 °C steps, and saves them; it takes a while.
 
+`PRINT_START ... LEVEL=0` skips probing for one print: it loads the saved mesh for the bed temperature, or prints without a mesh if there isn't one. The LaneTag Klipper export in [LaneTag OrcaSync](https://github.com/DIEHARDave/lanetag-orcasync) writes it when you turn off **Bed leveling** in its export window.
+
 ### Adaptive mesh
 
 Instead of the saved mesh, `PRINT_START` can probe a fresh mesh just around what you're printing: a small print in the middle takes 5 probes instead of the full bed's 29, and the mesh is measured on the bed as it is today. It needs upstream Klipper ([DeltaKit Klipper](https://github.com/DIEHARDave/deltakit-klipper)) and **Exclude objects** turned on in Orca (Process, Others), which tells the printer where the objects are. Without either, the saved mesh is used as before.
