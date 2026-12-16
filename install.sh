@@ -45,8 +45,35 @@ if [ -z "$UBUNTU" ]; then
 fi
 
 msg "Linking the Klipper macros"
-# Every .cfg in klipper/ is loaded, so new macro files need no new include.
-ln -sfn "${REPO_DIR}/klipper" "${CONFIG_DIR}/flsun_macros"
+# Each .cfg in klipper/ is symlinked into config/flsun_macros/ and loaded by the
+# glob include below, so adding a shared macro file still needs no new include.
+# Most of klipper/ is shared across the FLSun models; our versions override the
+# stock macro of the same name where they overlap (Klipper keeps the later
+# definition), which is fine and intended.
+#
+# A few files are specific to one model and must NOT load on another. light.cfg
+# drives the T1/S1 chamber light with FLSun's F106 command; the V400 has no F106
+# and ships its own led_on/led_off (SET_PIN PIN=LED_pin) in printer.cfg, where
+# loading light.cfg both adds a broken F106 macro and aborts Klipper with
+# "gcode command LED_ON already registered". skip_file returns success when this
+# printer already handles such a file natively, so it is left out of the include.
+skip_file() {
+    case "$1" in
+        light.cfg) grep -qiE '^\[gcode_macro[[:space:]]+led_on[[:space:]]*\]' "$PRINTER_CFG" ;;
+        *) return 1 ;;
+    esac
+}
+STAGE="${CONFIG_DIR}/flsun_macros"
+rm -rf "$STAGE"
+mkdir -p "$STAGE"
+for f in "${REPO_DIR}"/klipper/*.cfg; do
+    base=$(basename "$f")
+    if skip_file "$base"; then
+        msg "skipping ${base}: this model provides its own equivalent"
+        continue
+    fi
+    ln -sfn "$f" "${STAGE}/${base}"
+done
 if ! grep -q '^\[include flsun_macros/\*\.cfg\]' "$PRINTER_CFG"; then
     cp "$PRINTER_CFG" "${PRINTER_CFG}.flsun_macros.bak"
     # Above SAVE_CONFIG's block, which must stay last: Klipper ignores the
