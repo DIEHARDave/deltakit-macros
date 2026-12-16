@@ -26,15 +26,23 @@ case "$state" in
     printing|paused) die "a print is $state; run this again when the printer is idle" ;;
 esac
 
-# Clock, certificates and git https support, which updates need; see
-# prepare.sh.
-"${REPO_DIR}/prepare.sh"
+# The Debian-10 clock/certificate/git-https fix-ups (prepare.sh) and the
+# flsun-timesync boot service are for the T1 family's old userland. On the
+# V400 (Ubuntu) they fail (ntpdate "could not set the clock") and are not
+# needed, so run them only off Ubuntu, the same as the other DeltaKit
+# installers.
+UBUNTU=""; grep -qs '^ID=ubuntu' /etc/os-release && UBUNTU=1
+if [ -z "$UBUNTU" ]; then
+    # Clock, certificates and git https support, which updates need; see
+    # prepare.sh.
+    "${REPO_DIR}/prepare.sh"
 
-msg "Installing the boot service that sets the clock"
-sudo install -m 755 "${REPO_DIR}/system/flsun-timesync" /usr/local/bin/flsun-timesync
-sudo install -m 644 "${REPO_DIR}/system/flsun-timesync.service" /etc/systemd/system/flsun-timesync.service
-sudo systemctl daemon-reload
-sudo systemctl enable flsun-timesync.service > /dev/null 2>&1
+    msg "Installing the boot service that sets the clock"
+    sudo install -m 755 "${REPO_DIR}/system/flsun-timesync" /usr/local/bin/flsun-timesync
+    sudo install -m 644 "${REPO_DIR}/system/flsun-timesync.service" /etc/systemd/system/flsun-timesync.service
+    sudo systemctl daemon-reload
+    sudo systemctl enable flsun-timesync.service > /dev/null 2>&1
+fi
 
 msg "Linking the Klipper macros"
 # Every .cfg in klipper/ is loaded, so new macro files need no new include.
