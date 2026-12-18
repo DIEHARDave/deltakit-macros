@@ -123,7 +123,7 @@ The adaptive mesh isn't saved, so your per-temperature meshes stay as they are. 
 
 ## Install
 
-If you use [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater), set `flsun_macros: yes` in `flsun_plugins.cfg`, or run `ENABLE_PLUGIN NAME=flsun_macros` in the console.
+If you use [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater), set `flsun_macros: yes` in `deltakit_plugins.cfg`, or run `ENABLE_PLUGIN NAME=flsun_macros` in the console.
 
 To install by hand, SSH into the printer as `pi` (the default password is `1`).
 
