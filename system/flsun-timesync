@@ -1,6 +1,6 @@
 #!/bin/sh
-# Sets the T1 Pro's clock at boot. Installed by the FLSUN_Timelapse and
-# FLSUN_RemoteScreen installers as /usr/local/bin/flsun-timesync, run by
+# Sets the T1 Pro's clock at boot. Installed by the DeltaKit Timelapse and
+# DeltaKit Remote Screen installers as /usr/local/bin/flsun-timesync, run by
 # flsun-timesync.service.
 #
 # FLSun's /etc/monitor restores the date from /etc/lasttime at boot and was
