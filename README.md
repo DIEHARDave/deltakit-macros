@@ -7,7 +7,7 @@
 
 # DeltaKit Macros (deltakit-macros)
 
-*Formerly FLSUN_Macros. Part of DeltaKit, the plugin family for the FLSun T1 and T1 Pro. Folder, plugin and macro names on the printer are unchanged.*
+*Formerly FLSUN_Macros. Part of DeltaKit, the plugin family for FLSun printers. Folder, plugin and macro names on the printer are unchanged.*
 
 > **Easiest install: use [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater).** Install DeltaKit Updater once, then turn on `flsun_macros` in its **PLUGINS** window (a button in Mainsail's and Fluidd's Macros panel). It installs this plugin, keeps it updated and can remove it again. The manual steps under [Install](#install) still work.
 
