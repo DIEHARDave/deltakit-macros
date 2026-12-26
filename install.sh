@@ -9,6 +9,11 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="${HOME}/printer_data/config"
 MOONRAKER_CONF="${CONFIG_DIR}/moonraker.conf"
 PRINTER_CFG="${CONFIG_DIR}/printer.cfg"
+# Where plugins' [include] lines go with DeltaKit Klipper; the DeltaKit Updater
+# makes this file. Without it, they go in printer.cfg.
+PLUGIN_INCLUDES="${CONFIG_DIR}/deltakit_plugin_includes.cfg"
+INCLUDE_CFG="$PRINTER_CFG"
+[ ! -f "$PLUGIN_INCLUDES" ] || INCLUDE_CFG="$PLUGIN_INCLUDES"
 MOONRAKER_URL="http://127.0.0.1:7125"
 SAVE_CONFIG_MARKER='#\*# <-* SAVE_CONFIG -*>'
 
@@ -25,24 +30,6 @@ state=$(curl -s -m 5 "${MOONRAKER_URL}/printer/objects/query?print_stats=state" 
 case "$state" in
     printing|paused) die "a print is $state; run this again when the printer is idle" ;;
 esac
-
-# The Debian-10 clock/certificate/git-https fix-ups (prepare.sh) and the
-# flsun-timesync boot service are for the T1 family's old userland. On the
-# V400 (Ubuntu) they fail (ntpdate "could not set the clock") and are not
-# needed, so run them only off Ubuntu, the same as the other DeltaKit
-# installers.
-UBUNTU=""; grep -qs '^ID=ubuntu' /etc/os-release && UBUNTU=1
-if [ -z "$UBUNTU" ]; then
-    # Clock, certificates and git https support, which updates need; see
-    # prepare.sh.
-    "${REPO_DIR}/prepare.sh"
-
-    msg "Installing the boot service that sets the clock"
-    sudo install -m 755 "${REPO_DIR}/system/flsun-timesync" /usr/local/bin/flsun-timesync
-    sudo install -m 644 "${REPO_DIR}/system/flsun-timesync.service" /etc/systemd/system/flsun-timesync.service
-    sudo systemctl daemon-reload
-    sudo systemctl enable flsun-timesync.service > /dev/null 2>&1
-fi
 
 msg "Linking the Klipper macros"
 # Each .cfg in klipper/ is symlinked into config/flsun_macros/ and loaded by the
@@ -74,14 +61,14 @@ for f in "${REPO_DIR}"/klipper/*.cfg; do
     fi
     ln -sfn "$f" "${STAGE}/${base}"
 done
-if ! grep -q '^\[include flsun_macros/\*\.cfg\]' "$PRINTER_CFG"; then
-    cp "$PRINTER_CFG" "${PRINTER_CFG}.flsun_macros.bak"
+if ! grep -qs '^\[include flsun_macros/\*\.cfg\]' "$PRINTER_CFG" "$PLUGIN_INCLUDES"; then
+    cp "$INCLUDE_CFG" "${INCLUDE_CFG}.flsun_macros.bak"
     # Above SAVE_CONFIG's block, which must stay last: Klipper ignores the
     # saved calibration if anything follows it.
-    if grep -q "^${SAVE_CONFIG_MARKER}" "$PRINTER_CFG"; then
-        sed -i "/^${SAVE_CONFIG_MARKER}/i [include flsun_macros/*.cfg]\n" "$PRINTER_CFG"
+    if grep -q "^${SAVE_CONFIG_MARKER}" "$INCLUDE_CFG"; then
+        sed -i "/^${SAVE_CONFIG_MARKER}/i [include flsun_macros/*.cfg]\n" "$INCLUDE_CFG"
     else
-        printf '\n[include flsun_macros/*.cfg]\n' >> "$PRINTER_CFG"
+        printf '\n[include flsun_macros/*.cfg]\n' >> "$INCLUDE_CFG"
     fi
 fi
 

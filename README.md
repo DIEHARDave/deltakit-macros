@@ -127,22 +127,15 @@ If you use [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater), s
 
 To install by hand, SSH into the printer as `pi` (the default password is `1`).
 
-1. Prepare the system. FLSun's system image can't reach GitHub as shipped: the clock starts about a year and a half in the past, the certificate links are missing, and git's https support was removed. These commands fix all three (skip them if another FLSUN_ plugin is already installed, since each of them makes the same fixes):
+**Install [DeltaKit Updater](https://github.com/DIEHARDave/deltakit-updater) first.** This plugin is meant to be used with it. FLSun's system image can't reach GitHub as shipped (wrong clock, missing certificate links, no https support in git). DeltaKit Updater fixes that, sets the clock at every boot and keeps the fixes in place. Without it, this plugin can't be downloaded or updated.
 
-   ```sh
-   sudo ntpdate -u -b time.google.com
-   curl -fsSL --cacert /etc/ssl/certs/ca-certificates.crt https://raw.githubusercontent.com/DIEHARDave/deltakit-macros/main/prepare.sh | bash
-   ```
+Download and install the plugin while the printer is idle:
 
-   Don't use `timedatectl set-ntp true`: on this image it stops the time service rather than starting it.
-
-2. Download and install the plugin while the printer is idle:
-
-   ```sh
-   cd ~
-   git clone https://github.com/DIEHARDave/deltakit-macros.git FLSUN_Macros
-   ~/FLSUN_Macros/install.sh
-   ```
+```sh
+cd ~
+git clone https://github.com/DIEHARDave/deltakit-macros.git FLSUN_Macros
+~/FLSUN_Macros/install.sh
+```
 
 The installer restarts Moonraker and Klipper. It is safe to run again, for example after a FLSun firmware update that resets your config.
 
@@ -161,8 +154,6 @@ Updates come through Mainsail's and Fluidd's update manager (`flsun_macros`). Do
 ~/FLSUN_Macros/uninstall.sh
 rm -rf ~/FLSUN_Macros
 ```
-
-The uninstaller keeps the clock-sync service from step 1.
 
 ## Credits
 
