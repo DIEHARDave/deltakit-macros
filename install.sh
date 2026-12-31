@@ -39,7 +39,8 @@ msg "Linking the Klipper macros"
 # definition), which is fine and intended.
 #
 # A few files are specific to one model and must NOT load on another. light.cfg
-# drives the T1/S1 chamber light with FLSun's F106 command; the V400 has no F106
+# drives the chamber light of the T1 (FLSun's F106 command) and the S1 (its
+# box_led pin); the V400 has neither
 # and ships its own led_on/led_off (SET_PIN PIN=LED_pin) in printer.cfg, where
 # loading light.cfg both adds a broken F106 macro and aborts Klipper with
 # "gcode command LED_ON already registered". skip_file returns success when this
