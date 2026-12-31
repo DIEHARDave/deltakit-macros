@@ -13,7 +13,9 @@
 
 > **Parts:** the printers, boards, readers and other gear that go with this project are listed at [projects.die-hard.net/gear](https://projects.die-hard.net/gear) (Amazon affiliate links).
 
-Klipper macros for the **FLSun T1 Pro** that its stock firmware is missing, installed as a plugin and kept up to date through Mainsail's and Fluidd's update manager. They work with FLSun's Klipper and with upstream Klipper ([DeltaKit Klipper](https://github.com/DIEHARDave/deltakit-klipper)).
+Klipper macros for the **FLSun T1, S1 and V400** (T1 Pro and S1 Pro too) that their stock firmware is missing, installed as a plugin and kept up to date through Mainsail's and Fluidd's update manager. They work with FLSun's Klipper and with upstream Klipper ([DeltaKit Klipper](https://github.com/DIEHARDave/deltakit-klipper)).
+
+On the S1 and S1 Pro, `PID_BED`, `PRINT_START` and `PRINT_END` don't handle the second bed zone yet: see [DeltaKit Updater's S1 notes](https://github.com/DIEHARDave/deltakit-updater#the-s1-and-s1-pro-experimental) first.
 
 | Macro file | What it adds |
 | :--- | :--- |
