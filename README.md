@@ -15,7 +15,7 @@
 
 Klipper macros for the **FLSun T1, S1 and V400** (T1 Pro and S1 Pro too) that their stock firmware is missing, installed as a plugin and kept up to date through Mainsail's and Fluidd's update manager. They work with FLSun's Klipper and with upstream Klipper ([DeltaKit Klipper](https://github.com/DIEHARDave/deltakit-klipper)).
 
-On the S1 and S1 Pro, `PID_BED`, `PRINT_START` and `PRINT_END` don't handle the second bed zone yet: see [DeltaKit Updater's S1 notes](https://github.com/DIEHARDave/deltakit-updater#the-s1-and-s1-pro-experimental) first.
+On the S1 and S1 Pro, the macros heat, cool and PID tune both bed zones. That's checked offline with upstream Klipper and the S1's config; nobody has run them on an S1 yet.
 
 | Macro file | What it adds |
 | :--- | :--- |
@@ -120,7 +120,7 @@ The adaptive mesh isn't saved, so your per-temperature meshes stay as they are. 
 ## Filament, PID and light
 
 - `LOAD_FILAMENT` heats the nozzle to 240 °C if it's colder than 235 °C, then feeds 230 mm in. For other materials, heat the nozzle yourself first. `UNLOAD_FILAMENT` pulls 100 mm back out and clears the active spool in Spoolman; heat the nozzle first.
-- `PID_EXTRUDER` (270 °C) and `PID_BED` (100 °C) tune the heaters and save the result.
+- `PID_EXTRUDER` (270 °C) and `PID_BED` (100 °C) tune the heaters and save the result. On the S1 and S1 Pro, `PID_BED` tunes the inner and then the outer bed zone, at 60 °C as FLSun's does. `PID_BED BED_TEMP=70` picks another temperature.
 - `LED_ON` and `LED_OFF` switch the chamber light.
 
 ## Install
